@@ -22,7 +22,9 @@ public class Maze : MonoBehaviour
     [SerializeField] private GameObject _cellPrefab; //las cuatro paredes creadas al principio
     [SerializeField] private GameObject _keyPrefab;
     [SerializeField] private GameObject _exitPrefab;
-    
+    [SerializeField] private GameObject _playerPrefab;
+
+
     #endregion
 
     #region VARIABLES DEL JUGADOR
@@ -56,7 +58,12 @@ public class Maze : MonoBehaviour
         //intanciamos la salida (arriba a la derecha)
         Vector3 exitPosition = new Vector3((_width-1)* _cellSize,0.1f, (_heigth - 1) * _cellSize); //nos situamos en mitad de la celda
 
-        GameObject exit= Instantiate(_exitPrefab, exitPosition, Quaternion.identity); //instanciamos el prefab de la llave
+        //instanciamos al jugador
+        Vector3 playerPos = new Vector3(0, 0.5f, 0);
+        Instantiate(_playerPrefab, playerPos, Quaternion.identity);
+
+
+        GameObject exit = Instantiate(_exitPrefab, exitPosition, Quaternion.identity); //instanciamos el prefab de la llave
         //exit.tag = "Salida";
 
         //intanciamos las llaves
